@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BijliSamajh – Your electricity bill shouldn't be a mystery</title>
+<meta name="description" content="BijliSamajh helps Pakistani households understand their electricity bills.">
+<style>
+:root{--ink:#10233a;--slate:#55667a;--bg:#f3f6fa;--line:#dbe3ec;--amber:#f2b01e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,3.8rem)}h2{font-size:clamp(1.6rem,4vw,2.1rem)}h3{font-size:1.1rem}
+p{margin:0 0 1em;max-width:60ch}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}.alt{background:#fff}
+.muted{color:var(--slate)}
+.top{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--amber)}
+.btn{display:inline-block;background:var(--amber);color:var(--ink);border:0;border-radius:10px;padding:14px 26px;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffc43d}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 0 64px}
+.tag{font-size:1.25rem;color:var(--slate)}
+.bill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.demo{font-size:.75rem;background:#fff4d6;color:#8a5d00;padding:2px 8px;border-radius:99px;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:10px;height:100px;border-bottom:1px solid var(--line);margin:22px 0 6px}
+.bars div{flex:1;background:#c5d3e2;border-radius:6px 6px 0 0}.bars .hi{background:var(--amber)}
+.mon{display:flex;gap:10px;font-size:.75rem;color:var(--slate);text-align:center;margin-bottom:16px}.mon span{flex:1}
+.row{display:flex;justify-content:space-between;font-size:.92rem;padding:4px 0}
+.total{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700}
+.note{font-size:.8rem;color:var(--slate);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.alt .card{background:var(--bg)}
+.card p{margin:0}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{font:600 .95rem inherit;font-family:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--slate);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel[hidden]{display:none}
+.pick{display:inline-block;background:#e0f2ef;color:#0f766e;font-weight:700;font-size:.85rem;padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.dark{background:var(--ink);color:#fff}
+.form{background:#fff;color:var(--ink);border-radius:14px;padding:26px;max-width:520px}
+.f{margin-bottom:14px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input,select{width:100%;padding:12px;font:inherit;border:1.5px solid #b9c6d4;border-radius:10px;background:#fff;color:var(--ink)}
+[aria-invalid=true]{border-color:#b42318}
+.err{color:#b42318;font-size:.85rem;min-height:1.1em;margin-top:3px}
+.ok{background:#e0f2ef;border:1px solid #0f766e;color:#0b4f49;border-radius:10px;padding:14px;margin-top:14px}
+footer{padding:24px 0;font-size:.85rem;color:var(--slate)}
+.lane{display:flex;align-items:stretch;gap:10px;margin-bottom:14px}
+.node{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.node small{color:var(--slate);font-size:.82rem}
+.node.money{background:var(--ink);color:#fff;flex:.6;align-items:center;text-align:center}
+.ar{align-self:center;font-size:1.4rem;color:var(--slate)}
+@media(max-width:800px){.lane{flex-direction:column}.ar{transform:rotate(90deg);text-align:center}.node.money{flex:1}}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap top"><a class="logo" href="#top">Bijli<b>Samajh</b></a><a class="btn" href="#waitlist" style="padding:9px 16px">Join waitlist</a></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>BijliSamajh</h1>
+<p class="tag">Your electricity bill shouldn't be a mystery.</p>
+<p>We help people in Pakistan understand their electricity bill and notice changes worth checking.</p>
+<a class="btn" href="#waitlist">Join the waitlist</a>
+</div>
+<div class="bill" aria-label="Demonstration bill">
+<b>Sample bill</b> <span class="demo">Demonstration data</span>
+<div class="bars" role="img" aria-label="Units per month: Jul 240, Aug 265, Sep 290, Oct 210, Nov 190, Dec 312">
+<div style="height:62%"></div><div style="height:68%"></div><div style="height:75%"></div><div style="height:54%"></div><div style="height:49%"></div><div class="hi" style="height:80%"></div></div>
+<div class="mon"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+<div class="row"><span>Energy charges</span><span>Rs 6,240</span></div>
+<div class="row"><span>Fuel price adjustment</span><span>Rs 780</span></div>
+<div class="row"><span>Electricity duty</span><span>Rs 160</span></div>
+<div class="row"><span>GST</span><span>Rs 1,120</span></div>
+<div class="row"><span>Other charges</span><span>Rs 300</span></div>
+<div class="row total"><span>Estimated total</span><span>Rs 8,600</span></div>
+<p class="note">December units are higher than usual. That is worth checking, not proof of an error. Numbers are examples only.</p>
+</div></div>
+
+<section class="alt"><div class="wrap">
+<h2>How? Why? What?</h2>
+<div class="grid">
+<div class="card"><h3>How did we find the problem?</h3><p>By noticing that many households get bills full of charges and sudden increases, with no simple explanation. This is an observation we still need to test with real users.</p></div>
+<div class="card"><h3>Why does it matter?</h3><p>Electricity is a big monthly cost. If you can't read your bill, you can't tell why it went up or what to ask your provider.</p></div>
+<div class="card"><h3>What do we propose?</h3><p>A simple tool that explains each charge, compares your monthly units, and lists things to check.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>3-I model</h2>
+<div class="grid">
+<div class="card"><h3>Idea</h3><p>Make the electricity bill easy to read and easy to question.</p></div>
+<div class="card"><h3>Implementation</h3><p>Start with a waitlist. Then build a tool where users type in bill details, and test it with a small group.</p></div>
+<div class="card"><h3>Impact</h3><p>Households understand their bill better and know what to ask. We cannot officially verify a bill.</p><p style="margin-top:.8em"><b>Measurable goal:</b> in a pilot, at least 70% of users can correctly name the biggest charge on their own bill. This is a target to test, not a result.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap tabs">
+<h2>Four types of innovation</h2>
+<div role="tablist" aria-label="Innovation types">
+<button role="tab" id="t0" aria-controls="p0">Incremental</button>
+<button role="tab" id="t1" aria-controls="p1">Radical</button>
+<button role="tab" id="t2" aria-controls="p2">Disruptive</button>
+<button role="tab" id="t3" aria-controls="p3">Architectural</button></div>
+<div class="panel" role="tabpanel" id="p0" aria-labelledby="t0"><span class="pick">BijliSamajh fits here</span><h3>Incremental innovation</h3><p>Improves something that already exists. We don't replace the bill or the provider; we make the bill easier to understand and check.</p></div>
+<div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden><h3>Radical innovation</h3><p>A brand-new technology that changes what is possible. BijliSamajh is not this.</p></div>
+<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>Disruptive innovation</h3><p>A simpler, cheaper product that slowly replaces established ones. We are not replacing electricity providers.</p></div>
+<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>Architectural innovation</h3><p>Rearranges how parts of an existing system fit together. We do not change how electricity billing works.</p></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>How we earn money</h2>
+<p class="muted">Ideas we plan to test. No financial projections yet. The free explainer brings users in; money comes from the two paths below.</p>
+<div class="lane"><div class="node"><b>Households</b><small>use the free bill explainer</small></div><span class="ar" aria-hidden="true">→</span><div class="node"><b>Premium report</b><small>paid, detailed usage report</small></div><span class="ar" aria-hidden="true">→</span><div class="node money"><b>Revenue</b></div></div>
+<div class="lane"><div class="node"><b>Energy auditors and solar consultants</b><small>possible partners; none yet</small></div><span class="ar" aria-hidden="true">→</span><div class="node"><b>Referral fee</b><small>only when a user opts in</small></div><span class="ar" aria-hidden="true">→</span><div class="node money"><b>Revenue</b></div></div>
+</div></section>
+
+<section id="waitlist" class="dark"><div class="wrap">
+<h2>Join the waitlist</h2>
+<p>This demo does not save registrations.</p>
+<form class="form" id="wl" novalidate>
+<div class="f"><label for="name">Full name</label><input id="name" autocomplete="name"><div class="err" id="e-name"></div></div>
+<div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email"><div class="err" id="e-email"></div></div>
+<div class="f"><label for="city">City</label><input id="city" autocomplete="address-level2"><div class="err" id="e-city"></div></div>
+<div class="f"><label for="type">User type</label><select id="type"><option value="">Select one</option><option>Household consumer</option><option>Tenant</option><option>Small business owner</option><option>Energy auditor / solar consultant</option><option>Other</option></select><div class="err" id="e-type"></div></div>
+<button class="btn" type="submit">Join waitlist</button>
+<div id="ok" class="ok" role="status" hidden></div>
+</form></div></section>
+</main>
+
+<footer class="wrap">University assignment concept. All figures are demonstration data. Not affiliated with any electricity provider.</footer>
+
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('[role=tab]')),panels=[].slice.call(document.querySelectorAll('[role=tabpanel]'));
+function pick(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(i)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:-1;if(n>-1){pick(n);tabs[n].focus();}});});
+pick(0);
+var f=document.getElementById('wl'),ok=document.getElementById('ok');
+function err(id,msg){document.getElementById('e-'+id).textContent=msg;document.getElementById(id).setAttribute('aria-invalid',msg?'true':'false');return !msg;}
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var n=f.name.value.trim(),m=f.email.value.trim(),c=f.city.value.trim(),t=f.type.value;
+var a=err('name',n.length<2?'Enter your full name.':'');
+var b=err('email',!m?'Enter your email.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'Enter a valid email, like name@example.com.':'');
+var d=err('city',c.length<2?'Enter your city.':'');
+var g=err('type',!t?'Select a user type.':'');
+if(a&&b&&d&&g){ok.textContent='Thank you, '+n.split(' ')[0]+'. Your interest is noted for this demo. Nothing was saved permanently.';ok.hidden=false;f.reset();}else{ok.hidden=true;}
+});
+})();
+</script>
+</body>
+</html>
